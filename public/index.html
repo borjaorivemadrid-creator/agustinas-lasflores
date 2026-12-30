@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light;--ink:#22344f;--dim:#5b6b82;--line:#e7ebf1;--soft:#f5f7fa;--main:#2c5fc9;--sky:#cfe7fb;--wall:#f3a183;--shade:#e58a6b;--lit:#ffd766;--off:#5f7596;--late:#b8442a}
+:root{color-scheme:light;--ink:#22344f;--dim:#5b6b82;--line:#e7ebf1;--soft:#f5f7fa;--main:#2c5fc9;--sky:#cfe7fb;--wall:#f6e6d6;--shade:#e6d0ba;--ok:#2c8351;--soon:#ffd34d;--late:#c43a2b}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,p{margin:0}h1,h2,b{font-weight:600}
@@ -29,8 +29,8 @@ nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);border-color:v
 .block{position:relative;width:min(330px,74%);background:linear-gradient(90deg,var(--wall) 82%,var(--shade) 82%);padding:26px 0 0;border-radius:6px 6px 0 0}
 .block::before{content:"";position:absolute;inset:-12px -8px auto;height:14px;background:#fff;border-radius:4px}
 .wins{margin:0 calc(18% + 28px) 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
-.win{height:clamp(44px,6.6vh,58px);border:4px solid #fff;border-bottom-width:7px;border-radius:4px;background:var(--off);color:#fff;font:600 15px Figtree,sans-serif;cursor:pointer;padding:0;transition:background .5s,transform .2s}
-.win.on{background:var(--lit);color:#5a4300}.win:hover{transform:scale(1.06)}
+.win{height:clamp(44px,6.6vh,58px);border:4px solid #fff;border-bottom-width:7px;border-radius:4px;color:#fff;font:600 15px Figtree,sans-serif;cursor:pointer;padding:0;transition:background .5s,transform .2s}
+.win.ok{background:var(--ok)}.win.soon{background:var(--soon);color:#4a3700}.win.late{background:var(--late)}.win:hover{transform:scale(1.06)}
 .door{width:54px;height:62px;margin:18px 0 0 calc(41% - 27px);background:#fff;border-radius:27px 27px 0 0;padding:6px 6px 0}.door i{display:block;height:100%;background:var(--main);border-radius:21px 21px 0 0}
 .key{position:relative;width:100%;margin:0 -16px;box-sizing:content-box;padding:14px 16px 16px;background:#8fc79a;text-align:center;font-size:16px;color:#17381f}
 
@@ -44,8 +44,9 @@ button{font:500 16px Figtree,system-ui,sans-serif;cursor:pointer}
 button.row:hover{background:var(--soft)}.row small{display:block;font-size:15px;color:var(--dim);font-weight:400}.row b{font-size:17px}
 .row>span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .row.u{grid-template-columns:52px minmax(0,1fr) auto}.row.u>b{font-size:19px}
-.st{display:inline-flex;align-items:center;gap:9px;font-size:16px;color:var(--dim)}.st::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--off)}
-.st.ok::before{background:#f2b91d}.st.late{color:var(--late)}.st.late::before{background:var(--late)}
+.dot{display:inline-block;flex:none;width:14px;height:14px;border-radius:50%}.dot.ok{background:var(--ok)}.dot.soon{background:var(--soon);box-shadow:inset 0 0 0 1px #b88a00}.dot.late{background:var(--late)}
+.sem{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:10px;margin-top:24px}.sem button{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 16px;border:0;border-radius:23px;background:var(--soft);color:var(--ink)}.sem button:hover{background:var(--line)}
+.grp{display:flex;align-items:center;gap:10px;font-size:20px;margin:34px 0 4px}.grp+p{color:var(--dim);font-size:16px;margin-bottom:12px}.grp:first-child{margin-top:8px}
 .tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}.tools input{flex:1 1 220px;margin:0}
 .seg{display:flex;background:var(--soft);border-radius:24px;padding:4px}.seg button{border:0;background:none;min-height:44px;padding:0 16px;border-radius:20px;color:var(--dim)}.seg [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #22344f26}
 details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
@@ -64,13 +65,13 @@ dialog::backdrop{background:#22344f66}dialog h2{font-size:26px;line-height:1.15}
 footer{text-align:center;color:var(--dim);font-size:15px;padding:16px 20px}
 @media(max-width:820px){nav{display:none}.inner .back{display:inline-flex;align-items:center;min-height:44px;color:var(--main);text-decoration:none}
 .home{grid-template-columns:minmax(0,1fr)}.hi{padding:20px 20px 36px;gap:26px}.scene{border-radius:28px 28px 0 0;min-height:540px}.win{height:46px}}
-@media(max-width:480px){form{grid-template-columns:1fr}.head .b{width:100%}.row.u{grid-template-columns:44px minmax(0,1fr) auto;gap:10px}dialog{padding:24px 20px}.seg{width:100%}.seg button{flex:1;padding:0 8px}}
+@media(max-width:480px){.sem{grid-template-columns:1fr;gap:8px}form{grid-template-columns:1fr}.head .b{width:100%}.row.u{grid-template-columns:44px minmax(0,1fr) auto;gap:10px}dialog{padding:24px 20px}.seg{width:100%}.seg button{flex:1;padding:0 8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><a class="brand" href="#inicio">Agustinas 611</a><a class="back" href="#inicio">Volver al inicio</a>
 <nav aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#departamentos">Departamentos</a><a href="#egresos">Egresos</a><a href="#gasto-comun">Gasto común</a><a href="#ingresos">Ingresos</a></nav></header>
 <main id="app"></main>
-<footer>Maqueta de prueba. Los datos son inventados y nada queda guardado.</footer>
+<footer>Maqueta de prueba. Los datos son inventados, nada queda guardado y simula que hoy es 9 de diciembre.</footer>
 <input id="file" type="file" accept="image/*,application/pdf" aria-label="Elegir recibo" hidden><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
 <script>
 {
@@ -93,8 +94,12 @@ pay('601','2026-12-09','Transferencia');pay('401','2026-12-08','Efectivo',100000
 const chev='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const dia=d=>+d.slice(8)+' de '+MES[+d.slice(5,7)-1];
-const est=x=>x.debe<0?['ok','Saldo a favor']:x.debe===0?['ok','Al día']:x.debe>x.mes?['late','Atrasado']:x.pag?['','Pagó una parte']:['','Falta pagar'];
-const st=x=>{const[c,t]=est(x);return`<span class="st ${c}">${t}</span>`};
+// La maqueta simula una fecha fija. En la app real, HOY es la fecha del día.
+const HOY='2026-12-09',VENCE='2026-12-10';
+// Semáforo: verde pagó todo, amarillo debe solo este mes y aún no vence, rojo debe meses anteriores o ya venció
+const est=x=>x.debe<=0?'ok':x.debe>x.mes||HOY>VENCE?'late':'soon';
+const SEM=[['late','Moroso','Morosos','Deben meses anteriores o se les pasó la fecha.'],['soon','Próximo a pagar','Próximos a pagar','Les falta pagar este mes y todavía están a tiempo.'],['ok','Al día','Al día','Ya pagaron todo, incluido este mes.']];
+const nom=x=>SEM.find(e=>e[0]===est(x))[1];
 const unis=()=>D.map(x=>`<option value="${x.id}">${x.id}, ${x.due}</option>`).join('');
 const li=(a,b,c='')=>`<div class="row ${c}"><span>${a}</span><span>${b}</span></div>`;
 const head=(t,p,b='')=>`<div class="head"><div><h1>${t}</h1><p>${p}</p></div>${b}</div>`;
@@ -103,12 +108,12 @@ const gasto=e=>`<button class="row" data-ver="eg" data-id="${e.id}"><span><b>${e
 const orden=(a,b)=>b.d.localeCompare(a.d)||b.id-a.id;
 let filtro='todos';
 const V={
-inicio(){const{R}=calc(),ok=R.filter(x=>x.debe<=0).length,n=R.length;
-return`<div class="home"><div class="hi"><div><h1>${ok===n?'Todos los departamentos están al día':`${ok} de ${n} departamentos están al día`}</h1><p>Gasto común de noviembre. Vence el 10 de diciembre.</p></div>
+inicio(){const{R}=calc(),ok=R.filter(x=>est(x)==='ok').length,n=R.length;
+return`<div class="home"><div class="hi"><div><h1>${ok===n?'Todos los departamentos están al día':`${ok} de ${n} departamentos están al día`}</h1><p>Gasto común de noviembre. Vence el 10 de diciembre.</p><div class="sem">${[...SEM].reverse().map(([k,uno,t])=>{const c=R.filter(x=>est(x)===k).length;return`<button data-ir="${k}"><i class="dot ${k}"></i><span><b>${c}</b> ${(c===1?uno:t).toLowerCase()}</span></button>`}).join('')}</div></div>
 <div class="go">${[['departamentos','Departamentos','Quién vive en cada uno y quién debe'],['egresos','Egresos','Los gastos del edificio y sus recibos'],['gasto-comun','Gasto común','Cuánto le toca pagar a cada departamento'],['ingresos','Ingresos','Los pagos que van llegando']].map(([h,t,p])=>`<a href="#${h}"><span><b>${t}</b><span>${p}</span></span>${chev}</a>`).join('')}</div></div>
 <div class="scene"><svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="492" cy="120" r="44" fill="#fff3c4"/><path d="M60 190a26 26 0 0 1 48-14 34 34 0 0 1 62 12 20 20 0 0 1-4 40H76a22 22 0 0 1-16-38z" fill="#fff"/><path d="M430 262a18 18 0 0 1 34-9 24 24 0 0 1 44 9 14 14 0 0 1-3 28h-64a16 16 0 0 1-11-28z" fill="#fff" opacity=".8"/><path d="M0 560h70v-70h70v120h330v-90h60v-50h70v230H0z" fill="#b5d6f0"/><path d="M0 640q150-36 300-20t300-6v86H0z" fill="#8fc79a"/><g fill="#5fa673"><circle cx="70" cy="560" r="46"/><circle cx="112" cy="586" r="34"/><circle cx="534" cy="570" r="50"/></g><g stroke="#7a5a45" stroke-width="9" stroke-linecap="round"><path d="M78 566v86M534 580v76"/></g></svg>
-<div class="block"><div class="wins">${[...R].reverse().reduce((a,x,i,z)=>i%2?a:[...a,z[i+1],x],[]).map(x=>`<button class="win${x.debe<=0?' on':''}" data-col="${x.id}" aria-label="Departamento ${x.id}: ${est(x)[1]}">${x.id}</button>`).join('')}</div><div class="door"><i></i></div></div><p class="key">Luz encendida: al día. Toca una ventana para ver el detalle.</p></div></div>`},
-departamentos(){return`<div class="page">${head('Departamentos','Toca uno para ver su cuenta.')}<div class="tools"><input id="q" type="search" placeholder="Buscar por número o nombre" aria-label="Buscar por número o nombre" autocomplete="off"><div class="seg">${[['todos','Todos'],['deben','Deben'],['ok','Al día']].map(([k,t])=>`<button data-fil="${k}" aria-pressed="${k===filtro}">${t}</button>`).join('')}</div></div><div id="lst"></div></div>`},
+<div class="block"><div class="wins">${[...R].reverse().reduce((a,x,i,z)=>i%2?a:[...a,z[i+1],x],[]).map(x=>`<button class="win ${est(x)}" data-col="${x.id}" aria-label="Departamento ${x.id}: ${nom(x)}">${x.id}</button>`).join('')}</div><div class="door"><i></i></div></div><p class="key">Toca una ventana para ver el detalle.</p></div></div>`},
+departamentos(){return`<div class="page">${head('Departamentos','Toca uno para ver su cuenta.')}<div class="tools"><input id="q" type="search" placeholder="Buscar por número o nombre" aria-label="Buscar por número o nombre" autocomplete="off"><div class="seg">${[['todos','Todos'],['ok','Al día'],['soon','Próximos'],['late','Morosos']].map(([k,t])=>`<button data-fil="${k}" aria-pressed="${k===filtro}">${t}</button>`).join('')}</div></div><div id="lst"></div></div>`},
 egresos(){const{T}=calc();return`<div class="page">${head('Egresos',`Noviembre lleva ${m(T)} en gastos.`,'<button class="b" data-form="eg">Anotar un gasto</button>')}${[...S.eg].sort(orden).map(gasto).join('')||'<p>Todavía no hay gastos este mes.</p>'}</div>`},
 'gasto-comun'(){const{T,F,R}=calc(),C=sum(S.ci,'v');return`<div class="page">${head('Gasto común',`En noviembre se cobran ${m(T+F+C)} entre todos.`)}
 ${sec('Cuánto paga cada uno','El total de cada departamento',R.map(x=>`<button class="row" data-col="${x.id}"><span><b>${x.id}</b><small>${x.due}</small></span><span>${m(x.mes)}</span></button>`).join(''))}
@@ -117,11 +122,12 @@ ${sec('Cómo se calcula','De los gastos al total',li('Gastos del edificio',m(T))
 ${sec('Cobros individuales','Lo que se cobra a un solo departamento',S.ci.map(c=>`<button class="row" data-ver="ci" data-id="${c.id}"><span><b>${esc(c.t)}</b><small>Departamento ${c.u}</small></span><span>${m(c.v)}</span></button>`).join('')+'<button class="b q" data-form="ci">Agregar un cobro</button>')}</div>`},
 ingresos(){return`<div class="page">${head('Ingresos',`Han llegado ${m(sum(S.pg,'v'))} en pagos.`,'<button class="b" data-form="pg">Anotar un pago</button>')}${[...S.pg].sort(orden).map(p=>`<button class="row" data-ver="pg" data-id="${p.id}"><span><b>Departamento ${p.u}</b><small>${dia(p.d)}, ${p.k.toLowerCase()}</small></span><span>${m(p.v)}</span></button>`).join('')||'<p>Todavía no hay pagos.</p>'}</div>`}};
 const cur=()=>V[location.hash.slice(1)]?location.hash.slice(1):'inicio';
-const list=()=>{const q=$('#q').value.toLowerCase(),R=calc().R.filter(x=>(x.id+' '+x.due+' '+x.res).toLowerCase().includes(q)&&(filtro==='todos'||(filtro==='ok')===(x.debe<=0)));$('#lst').innerHTML=R.map(x=>`<button class="row u" data-col="${x.id}"><b>${x.id}</b><span>${x.due}${x.res===x.due?'':`<small>Vive ${x.res}</small>`}</span>${st(x)}</button>`).join('')||'<p>No hay departamentos con esa búsqueda.</p>'};
+const list=()=>{const q=$('#q').value.toLowerCase(),R=calc().R.filter(x=>(x.id+' '+x.due+' '+x.res).toLowerCase().includes(q)&&(filtro==='todos'||filtro===est(x)));
+$('#lst').innerHTML=SEM.map(([k,,t,p])=>{const L=R.filter(x=>est(x)===k);return L.length?`<h2 class="grp"><i class="dot ${k}"></i>${t}</h2><p>${p}</p>${L.map(x=>`<button class="row u" data-col="${x.id}"><b>${x.id}</b><span>${x.due}${x.res===x.due?'':`<small>Vive ${x.res}</small>`}</span><span>${k!=='ok'&&x.pag?'<small>Pagó una parte</small>':''}</span></button>`).join('')}`:''}).join('')||'<p>No hay departamentos aquí.</p>'};
 const draw=()=>{const v=cur(),o=[...app.querySelectorAll('details')].map(d=>d.open),same=app.dataset.v===v;app.innerHTML=V[v]();app.dataset.v=v;document.body.className=v==='inicio'?'':'inner';if(same)app.querySelectorAll('details').forEach((d,i)=>d.open=!!o[i]);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(v==='departamentos')list()};
 const show=h=>{dlg.innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
 const X='<button class="b q" data-close>Cerrar</button>';
-const col=u=>{const x=calc().R.find(x=>x.id===u);show(`<h2>Departamento ${u}</h2><p>${x.due===x.res?`Dueño y residente: ${x.due}`:`Dueño: ${x.due}. Residente: ${x.res}`}</p>${[['Gasto común',x.g],['Fondo de reserva',x.r],...S.ci.filter(c=>c.u===u).map(c=>[esc(c.t),c.v]),...(x.ant?[['Deuda anterior',x.ant]]:[]),...S.pg.filter(p=>p.u===u).map(p=>['Pago del '+dia(p.d),-p.v])].map(r=>li(r[0],m(r[1]))).join('')}${li(x.debe<0?'Saldo a favor':'Falta pagar',m(Math.abs(x.debe)),'sum')}<div class="act">${x.debe>0?`<button class="b" data-form="pg" data-u="${u}">Anotar un pago</button>`:''}${X}</div>`)};
+const col=u=>{const x=calc().R.find(x=>x.id===u);show(`<h2>Departamento ${u}</h2><p><i class="dot ${est(x)}"></i> ${nom(x)}. ${x.due===x.res?`Dueño y residente: ${x.due}`:`Dueño: ${x.due}. Residente: ${x.res}`}</p>${[['Gasto común',x.g],['Fondo de reserva',x.r],...S.ci.filter(c=>c.u===u).map(c=>[esc(c.t),c.v]),...(x.ant?[['Deuda anterior',x.ant]]:[]),...S.pg.filter(p=>p.u===u).map(p=>['Pago del '+dia(p.d),-p.v])].map(r=>li(r[0],m(r[1]))).join('')}${li(x.debe<0?'Saldo a favor':'Falta pagar',m(Math.abs(x.debe)),'sum')}<div class="act">${x.debe>0?`<button class="b" data-form="pg" data-u="${u}">Anotar un pago</button>`:''}${X}</div>`)};
 const ver=(k,id)=>{const x=S[k].find(x=>x.id==id),a=x.a,q=`data-k="${k}" data-id="${id}"`,del=`<button class="b q" data-del ${q}>Borrar</button>`;
 if(k==='ci')return show(`<h2>${esc(x.t)}</h2><p>Departamento ${x.u}</p>${li('Monto',m(x.v),'sum')}<div class="act">${X+del}</div>`);
 show(`<h2>${k==='eg'?esc(x.t):'Pago del '+x.u}</h2><p>${k==='eg'?x.c:x.k}, ${dia(x.d)}</p>${!a?`${li('Monto',m(x.v),'sum')}<p>Todavía no tiene recibo.</p>`:a.ej?`<div class="paper"><b>${k==='eg'?'Recibo':'Comprobante de pago'} de ejemplo</b>${li('Fecha',f(x.d))+li(k==='eg'?'Detalle':'Departamento',k==='eg'?esc(x.t):x.u)+li('Total',m(x.v),'sum')}</div>`:a.u?`${li('Monto',m(x.v),'sum')}<img class="pic" src="${a.u}" alt="Recibo adjunto">`:`${li('Monto',m(x.v),'sum')}<p>Adjunto: ${esc(a.n)}. Los PDF todavía no se abren en la maqueta.</p>`}<div class="act">${X}<button class="b${a?' q':''}" data-add ${q}>${a?'Cambiar recibo':'Adjuntar recibo'}</button>${del}</div>`)};
@@ -129,7 +135,7 @@ const money=i=>`<label>Monto<input id="${i}" inputmode="numeric" required placeh
 const fin=(t,c='')=>`<div class="w"><p class="msg ${c}" role="status"></p><div class="act" style="margin-top:4px"><button class="b">${t}</button><button type="button" class="b q" data-close>Cancelar</button></div></div></form>`;
 const form=(k,u)=>{show(k==='eg'?`<h2>Anotar un gasto</h2><p>Se suma al gasto común de noviembre.</p><form data-f="eg"><label class="w">Qué se pagó<input id="et" required maxlength="60" placeholder="Ej.: cambio de ampolletas" autocomplete="off"></label>${money('ev')}<label>Fecha<input id="ed" type="date" required min="2026-11-01" max="2026-11-30" value="2026-11-30"></label><label class="w">Categoría<select id="ec">${CAT.map(c=>`<option>${c}</option>`).join('')}</select></label>${fil('ea')}${fin('Guardar gasto')}`
 :k==='ci'?`<h2>Agregar un cobro</h2><p>Solo lo paga el departamento que elijas.</p><form data-f="ci"><label class="w">Motivo<input id="ct" required maxlength="60" placeholder="Ej.: arriendo de sala" autocomplete="off"></label><label>Departamento<select id="cu">${unis()}</select></label>${money('cv')}${fin('Guardar cobro')}`
-:`<h2>Anotar un pago</h2><p id="debe"></p><form data-f="pg"><label class="w">Departamento<select id="pu">${unis()}</select></label>${money('pv')}<label>Fecha<input id="pd" type="date" required value="2026-12-10"></label><label class="w">Forma de pago<select id="pk"><option>Transferencia</option><option>Efectivo</option><option>Cheque</option></select></label>${fil('pa')}${fin('Guardar pago')}`);
+:`<h2>Anotar un pago</h2><p id="debe"></p><form data-f="pg"><label class="w">Departamento<select id="pu">${unis()}</select></label>${money('pv')}<label>Fecha<input id="pd" type="date" required value="${HOY}"></label><label class="w">Forma de pago<select id="pk"><option>Transferencia</option><option>Efectivo</option><option>Cheque</option></select></label>${fil('pa')}${fin('Guardar pago')}`);
 if(k==='pg'){$('#pu').value=u||calc().R.find(x=>x.debe>0)?.id||'101';hint()}};
 const hint=()=>{const x=calc().R.find(x=>x.id===$('#pu').value);$('#debe').textContent=x.debe>0?`El ${x.id} debe ${m(x.debe)}.`:`El ${x.id} está al día.`};
 const doc=F=>F?{n:F.name,u:F.type.startsWith('image/')?URL.createObjectURL(F):null}:null;
@@ -144,7 +150,7 @@ if(!v)return bad('Escribe un monto mayor que cero.');if(k!=='pg'&&!g(k==='eg'?'e
 const F=k==='ci'?null:$(k==='eg'?'#ea':'#pa').files[0];if(mal(F))return bad('El recibo tiene que ser una foto o un PDF.');
 const a=doc(F),id=S.id++;S[k].push(k==='eg'?{id,a,d:g('ed'),t:g('et'),c:g('ec'),v}:k==='ci'?{id,u:g('cu'),t:g('ct'),v}:{id,a,u:g('pu'),d:g('pd'),k:g('pk'),v});dlg.close();draw();say({eg:'Gasto guardado',ci:'Cobro guardado',pg:'Pago guardado'}[k])});
 document.addEventListener('click',e=>{if(e.target===dlg){dlg.close();return}const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-if('close'in d)dlg.close();if(d.col)col(d.col);if(d.ver)ver(d.ver,d.id);if(d.form)form(d.form,d.u);if(d.fil){filtro=d.fil;document.querySelectorAll('[data-fil]').forEach(x=>x.setAttribute('aria-pressed',x===b));list()}
+if('close'in d)dlg.close();if(d.col)col(d.col);if(d.ver)ver(d.ver,d.id);if(d.form)form(d.form,d.u);if(d.ir){filtro=d.ir;location.hash='departamentos'}if(d.fil){filtro=d.fil;document.querySelectorAll('[data-fil]').forEach(x=>x.setAttribute('aria-pressed',x===b));list()}
 if('add'in d){pick=[d.k,d.id];$('#file').click()}
 if('del'in d){const i=S[d.k].findIndex(x=>x.id==d.id);last=[d.k,i,S[d.k].splice(i,1)[0]];dlg.close();draw();say('Borrado',1)}
 if('undo'in d&&last){S[last[0]].splice(last[1],0,last[2]);last=null;toast.hidden=true;draw()}});
