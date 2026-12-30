@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Maqueta administración Agustinas 611</title>
+<meta name="claude:search" content="Maqueta interactiva de una app para administrar un edificio, con cuatro pantallas: departamentos, egresos, gasto común del mes e ingresos. Se pueden anotar gastos y pagos de prueba adjuntar recibos y ver cómo cambia el cobro y la deuda de cada departamento. Fondo gris acero, cifras grandes en negro y rojo. Todos los datos son inventados.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--card:light-dark(#fff,#22272b);--ink:light-dark(#101214,#f1f3f4);--dim:light-dark(#4a5359,#aab4ba);--line:light-dark(#c3cbd1,#3a4248);--red:light-dark(#c91a10,#ff7468);--btn:light-dark(#101214,#f1f3f4);--btnink:light-dark(#fff,#101214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,nav a,header b{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600}
+header{background:#101214;color:#fff}
+.in{max-width:1180px;margin:auto;padding-inline:max(4vw,16px)}
+header .in{padding-block:16px 0}
+header b{font-size:20px}header small{display:block;font-size:14px;color:#c3cbd1}
+nav{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:4px;margin-top:12px}
+nav a{color:#fff;text-decoration:none;padding:11px 16px;min-height:46px;border-radius:6px 6px 0 0;text-align:center}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+main{padding-block:28px 56px}
+.top{display:grid;grid-template-columns:2fr 3fr;gap:16px;margin-bottom:16px}
+.read{background:#e8251a;background:light-dark(#c91a10,#a5160d);color:#fff;padding:22px;border-radius:6px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+h1{font-size:22px;line-height:1.15;margin:0}.big{font-size:clamp(38px,6vw,60px);line-height:1;font-variant-numeric:tabular-nums}
+.read p{margin:0}
+.strips{display:grid;gap:4px}.strips div{background:var(--card);border-radius:6px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.strips b{font-size:19px;white-space:nowrap;flex:none}
+section{background:var(--card);border-radius:6px;padding:20px;margin-bottom:16px}
+h2{font-size:20px;line-height:1.2;margin:0 0 12px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-top:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--dim);border:0}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:600;border-top:2px solid var(--ink)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
+label{font-size:14px;font-weight:600;display:block}
+input,select{display:block;width:100%;height:46px;margin-top:4px;padding:0 10px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--dim);border-radius:6px}
+button{min-height:46px;padding:0 16px;font:600 16px Inter,system-ui,sans-serif;border-radius:6px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);cursor:pointer}
+button.s{min-height:44px;background:none;color:var(--ink);border-color:var(--dim)}
+:focus-visible{outline:3px solid #2b7fd4;outline-offset:2px}
+.late{color:var(--red);font-weight:600}.dim{color:var(--dim)}.msg{min-height:24px;margin:8px 0 0}
+.find{max-width:340px;margin-bottom:12px}
+dialog{width:min(520px,calc(100vw - 24px));border:0;border-radius:8px;padding:24px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#000a}
+#undo{position:fixed;inset:auto 16px 16px;margin:auto;max-width:460px;background:#101214;color:#fff;border:1px solid #4a5359;padding:10px 12px 10px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:12px}#undo[hidden]{display:none}#undo button{background:#fff;color:#101214}
+input[type=file]{padding:9px 8px;font-size:14px}
+[hidden]{display:none!important}
+details{border-top:1px solid var(--line)}summary{display:flex;justify-content:space-between;gap:12px;padding:12px 8px;min-height:46px;cursor:pointer}summary b{flex:none}summary span::before{content:"+";display:inline-block;width:22px;font-weight:600}[open]>summary span::before{content:"\2212"}
+.paper{background:#fff;color:#101214;border:1px solid #c3cbd1;padding:20px;box-shadow:0 2px 10px #0003}.paper>b{font-size:20px;display:block}.paper td{border-color:#c3cbd1}.pic{max-width:100%;max-height:60vh;display:block}.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:0}
+@media(max-width:640px){.top{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr;justify-content:stretch}nav a{border-radius:6px}main{padding-top:16px}nav{padding-bottom:12px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:16px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--dim);text-align:left}.stack td:empty{display:none}}
+</style></head><body>
+<header><div class="in"><b>Agustinas 611</b><small>Maqueta de prueba. Todos los datos son inventados y nada queda guardado.</small>
+<nav id="nav"><a href="#departamentos">Departamentos</a><a href="#egresos">Egresos</a><a href="#gasto-comun">Gasto común</a><a href="#ingresos">Ingresos</a></nav></div></header>
+<main class="in" id="app"></main>
+<input id="file" type="file" accept="image/*,application/pdf" hidden><dialog id="dlg"></dialog><div id="undo" role="status" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg'),und=$('#undo');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const m=n=>(n<0?'-':'')+'$'+String(Math.abs(n)).replace(/\B(?=(\d{3})+$)/g,'.');
+const num=s=>+String(s).replace(/\D/g,'');
+const f=d=>d.split('-').reverse().join('/');
+const sum=(a,k)=>a.reduce((t,x)=>t+(k?x[k]:x),0);
+// p = prorrateo en décimas de punto: suman 1000
+const D=[['101','Ana Rojas','Ana Rojas',93,0],['102','Pedro Soto','Carla Núñez',73,0],['201','Luis Vera','Luis Vera',93,0],['202','Marta Díaz','Marta Díaz',73,0],['301','Jorge Pino','Elena Mora',93,182400],['302','Rosa Lagos','Rosa Lagos',73,0],['401','Iván Castro','Iván Castro',93,0],['402','Paula Reyes','Tomás Gil',73,0],['501','Sara Fuentes','Sara Fuentes',93,0],['502','Hugo Bravo','Hugo Bravo',73,355900],['601','Nora Silva','Nora Silva',95,0],['602','Raúl Ortiz','Diego Paz',75,0]].map(([id,due,res,p,ant])=>({id,due,res,p,ant}));
+const CAT=['Uso y consumo','Mantención','Reparación','Remuneraciones y administración','Gastos generales','Seguro'];
+let S={id:100,eg:[['2026-11-30','Sueldo conserjería',3,780000],['2026-11-30','Honorarios administración',3,240000],['2026-11-27','Reparación del portón',2,84000],['2026-11-20','Agua potable',0,214800],['2026-11-18','Luz espacios comunes',0,96400],['2026-11-12','Mantención ascensor',1,165000],['2026-11-10','Seguro del edificio',5,118500],['2026-11-05','Artículos de aseo',4,38900]].map(([d,t,c,v],i)=>({id:i,d,t,c:CAT[c],v,a:i===7?null:{n:'recibo-'+(i+1)+'.pdf',ej:1}})),
+ci:[{id:20,u:'402',t:'Arriendo sala de eventos',v:25000},{id:21,u:'201',t:'Llave de acceso nueva',v:8000}],pg:[]};
+// Reparte un total sin perder pesos: la suma de las partes siempre da el total
+const rep=T=>{const a=D.map(x=>Math.floor(T*x.p/1000));let r=T-sum(a);D.map((x,i)=>[T*x.p%1000,i]).sort((p,q)=>q[0]-p[0]).forEach(([,i])=>{if(r>0){a[i]++;r--}});return a};
+const calc=()=>{const T=sum(S.eg,'v'),F=Math.round(T/10),g=rep(T),r=rep(F);return{T,F,R:D.map((x,i)=>{const ci=sum(S.ci.filter(c=>c.u===x.id),'v'),mes=g[i]+r[i]+ci,pag=sum(S.pg.filter(p=>p.u===x.id),'v');return{...x,g:g[i],r:r[i],ci,mes,pag,debe:x.ant+mes-pag}})}};
+{const R=calc().R,pay=(u,d,k,v)=>S.pg.push({id:S.id++,u,d,k,v:v||R.find(x=>x.id===u).mes,a:k==='Efectivo'?null:{n:'comprobante-'+u+'.pdf',ej:1}});
+pay('601','2026-12-09','Transferencia');pay('401','2026-12-08','Efectivo',100000);pay('202','2026-12-05','Transferencia');pay('302','2026-12-04','Transferencia');pay('102','2026-12-03','Transferencia');pay('201','2026-12-02','Cheque');pay('101','2026-12-01','Transferencia')}
+const est=x=>x.debe<0?'Saldo a favor':x.debe===0?'Al día':x.debe>x.mes?'<span class="late">Atrasado</span>':x.pag?'Pago parcial':'Por pagar';
+const unis=()=>D.map(x=>`<option value="${x.id}">${x.id}, ${x.due}</option>`).join('');
+const top=(t,b,p,s)=>`<div class="top"><div class="read"><h1>${t}</h1><div class="big">${b}</div><p>${p}</p></div><div class="strips">${s.map(([a,c])=>`<div><span>${a}</span><b>${c}</b></div>`).join('')}</div></div>`;
+const tab=(h,rows,foot='')=>`<table class="stack"><thead><tr>${h.map(x=>`<th${x[0]==='>'?' class="n"':''}>${x.replace('>','')}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${h[i].replace('>','')}"${h[i][0]==='>'?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody>${foot&&`<tfoot><tr>${foot.map((c,i)=>`<td data-l="${h[i].replace('>','')}"${h[i][0]==='>'?' class="n"':''}>${c}</td>`).join('')}</tr></tfoot>`}</table>`;
+const del=(k,x)=>`<button class="s" data-del="${k}" data-id="${x.id}" aria-label="Borrar ${esc(x.t||'pago del '+x.u)}">Borrar</button>`;
+const rec=(k,x)=>x.a?`<button class="s" data-rec="${k}" data-id="${x.id}">Ver recibo</button>`:`<button class="s" data-add="${k}" data-id="${x.id}">Adjuntar</button>`;
+const V={
+departamentos(){const{R}=calc(),L=R.filter(x=>x.debe>x.mes);return top('Falta por cobrar',m(sum(R.filter(x=>x.debe>0),'debe')),`De ${R.filter(x=>x.debe>0).length} departamentos`,[['Departamentos',R.length],['Al día',R.filter(x=>x.debe<=0).length],['Con meses atrasados',L.length],['Deuda de meses anteriores',m(sum(R,'ant'))]])+
+`<section><h2>Departamentos</h2><label class="find">Buscar por número o nombre<input id="q" type="search" autocomplete="off"></label><div id="lst"></div></section>`},
+egresos(){const{T}=calc();return top('Gastos de noviembre 2026',m(T),`${S.eg.length} egresos anotados`,CAT.map(c=>[c,m(sum(S.eg.filter(e=>e.c===c),'v'))]))+
+`<section><h2>Anotar un gasto</h2><form data-f="eg"><label>Qué se pagó<input id="et" required maxlength="60" placeholder="Ej.: cambio de ampolletas"></label><label>Categoría<select id="ec">${CAT.map(c=>`<option>${c}</option>`).join('')}</select></label><label>Fecha<input id="ed" type="date" required min="2026-11-01" max="2026-11-30" value="2026-11-30"></label><label>Monto<input id="ev" inputmode="numeric" required placeholder="$0"></label><label>Recibo (opcional)<input id="ea" type="file" accept="image/*,application/pdf"></label><button>Guardar gasto</button></form><p class="msg" role="status"></p></section>
+<section><h2>Egresos del mes</h2>${tab(['Fecha','Detalle','Categoría','>Monto','Recibo',''],[...S.eg].sort((a,b)=>b.d.localeCompare(a.d)).map(e=>[f(e.d),esc(e.t),e.c,m(e.v),rec('eg',e),del('eg',e)]),['Total','','',m(T),'',''])}</section>`},
+'gasto-comun'(){const{T,F,R}=calc(),C=sum(S.ci,'v');return top('Se cobra por noviembre 2026',m(T+F+C),'Vence el 10/12/2026',[['Gastos del edificio',m(T)],['Fondo de reserva (10%)',m(F)],['Cobros individuales',m(C)],['Deuda anterior, se suma en cada colilla',m(sum(R,'ant'))]])+
+`<section><h2>Cuánto paga cada departamento</h2>${tab(['Depto.','>Porcentaje','>Gasto común','>Fondo reserva','>Individual','>Total del mes',''],R.map(x=>[x.id,String(x.p/10).replace('.',',')+'%',m(x.g),m(x.r),m(x.ci),`<b>${m(x.mes)}</b>`,`<button class="s" data-col="${x.id}">Ver colilla</button>`]),['Total','100%',m(T),m(F),m(C),m(T+F+C),''])}</section>
+<section><h2>Gastos de este mes, con su recibo</h2>${CAT.map(c=>{const L=S.eg.filter(e=>e.c===c);return L.length?`<details><summary><span>${c}</span><b>${m(sum(L,'v'))}</b></summary>${tab(['Fecha','Detalle','>Monto','Recibo'],L.map(e=>[f(e.d),esc(e.t),m(e.v),rec('eg',e)]))}</details>`:''}).join('')}</section>
+<section><h2>Cobros individuales</h2><form data-f="ci"><label>Departamento<select id="cu">${unis()}</select></label><label>Motivo<input id="ct" required maxlength="60" placeholder="Ej.: arriendo de sala"></label><label>Monto<input id="cv" inputmode="numeric" required placeholder="$0"></label><button>Agregar cobro</button></form><p class="msg" role="status"></p>${tab(['Depto.','Motivo','>Monto',''],S.ci.map(c=>[c.u,esc(c.t),m(c.v),del('ci',c)]))}</section>`},
+ingresos(){const{R}=calc(),k=['Transferencia','Efectivo','Cheque'];return top('Pagos recibidos',m(sum(S.pg,'v')),`${S.pg.length} pagos anotados`,[...k.map(x=>[x,m(sum(S.pg.filter(p=>p.k===x),'v'))]),['Falta por cobrar',m(sum(R.filter(x=>x.debe>0),'debe'))]])+
+`<section><h2>Anotar un pago</h2><form data-f="pg"><label>Departamento<select id="pu">${unis()}</select></label><label>Forma de pago<select id="pk">${k.map(x=>`<option>${x}</option>`).join('')}</select></label><label>Fecha<input id="pd" type="date" required value="2026-12-10"></label><label>Monto<input id="pv" inputmode="numeric" required placeholder="$0"></label><label>Recibo (opcional)<input id="pa" type="file" accept="image/*,application/pdf"></label><button>Guardar pago</button></form><p class="msg" id="hint" role="status"></p></section>
+<section><h2>Pagos recibidos</h2>${tab(['Fecha','Depto.','Forma de pago','>Monto','Recibo',''],[...S.pg].sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id).map(p=>[f(p.d),p.u,p.k,m(p.v),rec('pg',p),del('pg',p)]))}</section>`}};
+const cur=()=>V[location.hash.slice(1)]?location.hash.slice(1):'departamentos';
+const list=()=>{const q=$('#q').value.toLowerCase(),R=calc().R.filter(x=>(x.id+x.due+x.res).toLowerCase().includes(q));$('#lst').innerHTML=R.length?tab(['Depto.','Dueño','Residente','Estado','>Debe',''],R.map(x=>[`<b>${x.id}</b>`,x.due,x.res,est(x),m(Math.max(0,x.debe)),`<button class="s" data-col="${x.id}">Ver detalle</button>`])):'<p>No hay departamentos con esa búsqueda.</p>'};
+const hint=()=>{const x=calc().R.find(x=>x.id===$('#pu').value);$('#hint').textContent=x.debe>0?`El ${x.id} debe ${m(x.debe)}.`:`El ${x.id} no tiene deuda.`};
+const draw=()=>{const v=cur();app.innerHTML=V[v]();document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(v==='departamentos')list();if(v==='ingresos'){$('#pu').value=calc().R.find(x=>x.debe>0)?.id||'101';hint()}};
+const col=u=>{const x=calc().R.find(x=>x.id===u),P=S.pg.filter(p=>p.u===u);dlg.innerHTML=`<h2>Departamento ${u}</h2><p class="dim">Colilla de noviembre 2026. Dueño: ${x.due}. Residente: ${x.res}.</p><table>${[['Gasto común',x.g],['Fondo de reserva',x.r],...S.ci.filter(c=>c.u===u).map(c=>[esc(c.t),c.v]),['Deuda anterior',x.ant],...P.map(p=>['Pago del '+f(p.d),-p.v])].map(([a,b])=>`<tr><td>${a}</td><td class="n">${m(b)}</td></tr>`).join('')}<tfoot><tr><td>${x.debe<0?'Saldo a favor':'Total por pagar'}</td><td class="n">${m(Math.abs(x.debe))}</td></tr></tfoot></table><p><button data-close>Cerrar</button></p>`;dlg.showModal()};
+const ver=(k,id)=>{const x=S[k].find(x=>x.id==id),a=x.a;dlg.innerHTML=`<h2>${k==='eg'?esc(x.t):'Pago del '+x.u}</h2><p class="dim">Archivo: ${esc(a.n)}</p>${a.ej?`<div class="paper"><b>${k==='eg'?'Recibo':'Comprobante de pago'}</b><span>Documento de ejemplo</span><table><tr><td>Fecha</td><td class="n">${f(x.d)}</td></tr><tr><td>${k==='eg'?'Detalle':'Departamento'}</td><td class="n">${k==='eg'?esc(x.t):x.u}</td></tr><tr><td>Total</td><td class="n"><b>${m(x.v)}</b></td></tr></table></div>`:a.u?`<img class="pic" src="${a.u}" alt="Recibo adjunto">`:'<p>El archivo quedó adjunto. En la maqueta solo se ven las fotos, los PDF se abrirán en la app real.</p>'}<p class="row"><button data-close>Cerrar</button><button class="s" data-add="${k}" data-id="${x.id}">Cambiar archivo</button><button class="s" data-quit="${k}" data-id="${x.id}">Quitar</button></p>`;if(!dlg.open)dlg.showModal()};
+const doc=F=>F?{n:F.name,u:F.type.startsWith('image/')?URL.createObjectURL(F):null}:null;
+const mal=F=>F&&!/^image\/|^application\/pdf$/.test(F.type);
+let pick;
+const re=()=>{const o=[...document.querySelectorAll('details')].map(d=>d.open);draw();document.querySelectorAll('details').forEach((d,i)=>d.open=o[i])};
+$('#file').addEventListener('change',e=>{const F=e.target.files[0];e.target.value='';if(!F||!pick)return;if(mal(F)){dlg.innerHTML='<h2>Ese archivo no sirve</h2><p>Elige una foto o un PDF.</p><button data-close>Cerrar</button>';if(!dlg.open)dlg.showModal();return}const[k,id]=pick;S[k].find(x=>x.id==id).a=doc(F);re();ver(k,id)});
+let last,tm;
+addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='q')list();if(i==='pu')hint();if(/^(ev|cv|pv)$/.test(i)){const n=num(e.target.value);e.target.value=n?m(n):''}});
+document.addEventListener('submit',e=>{e.preventDefault();const k=e.target.dataset.f,g=i=>$('#'+i).value.trim(),v=num(g(k[0]==='e'?'ev':k[0]==='c'?'cv':'pv')),bad=t=>e.target.nextElementSibling.textContent=t;
+if(!v)return bad('Escribe un monto mayor que cero.');if(k!=='pg'&&!g(k[0]+'t'))return bad('Escribe el detalle.');
+const F=k==='ci'?null:$(k==='eg'?'#ea':'#pa').files[0];if(mal(F))return bad('El recibo tiene que ser una foto o un PDF.');const a=doc(F);
+const id=S.id++;S[k].push(k==='eg'?{id,a,d:g('ed'),t:g('et'),c:g('ec'),v}:k==='ci'?{id,u:g('cu'),t:g('ct'),v}:{id,a,u:g('pu'),d:g('pd'),k:g('pk'),v});draw();
+$(`form[data-f=${k}]`).nextElementSibling.textContent=k==='pg'?'Pago guardado. La deuda del departamento ya bajó.':k==='eg'?'Gasto guardado. El gasto común ya se recalculó.':'Cobro agregado a la colilla.'});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.col)col(d.col);if('close'in d)dlg.close();if(d.rec)ver(d.rec,d.id);if(d.add){pick=[d.add,d.id];$('#file').click()}if(d.quit){S[d.quit].find(x=>x.id==d.id).a=null;dlg.close();re()}if(d.del){const i=S[d.del].findIndex(x=>x.id==d.id);last=[d.del,i,S[d.del].splice(i,1)[0]];draw();und.innerHTML='<span>Borrado.</span><button data-undo>Deshacer</button>';und.hidden=false;clearTimeout(tm);tm=setTimeout(()=>und.hidden=true,8000)}if('undo'in d&&last){S[last[0]].splice(last[1],0,last[2]);last=null;und.hidden=true;draw()}});
+const start=d=>{if(d?.eg){S=d;[...S.eg,...S.pg].forEach(x=>{if(x.a)x.a.u=null})}draw()},h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(start):start(h?.data);
+}
+</script></body></html>
