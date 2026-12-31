@@ -1,6 +1,6 @@
 # Administración del edificio
 
-Maqueta de una app para administrar un edificio: departamentos, egresos, gasto común e ingresos.
+Maqueta de una app para administrar un edificio: unidades (departamentos y locales), egresos, gasto común e ingresos.
 
 - La página está en `public/index.html`.
 - Se ve en https://agustinas-lasflores.onrender.com
